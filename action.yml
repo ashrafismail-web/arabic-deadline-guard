@@ -1,0 +1,15 @@
+name: Arabic Deadline Guard
+description: Scan Arabic and English notices in your repo for deadlines and money at risk
+author: Tricode UAE
+inputs:
+  path:
+    description: Folder to scan
+    default: .
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python3 "${{ github.action_path }}/guard.py" "${{ inputs.path }}"
+branding:
+  icon: clock
+  color: green
